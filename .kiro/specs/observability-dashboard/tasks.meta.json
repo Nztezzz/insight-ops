@@ -1,0 +1,241 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1. Scaffold project structure": [
+      {
+        "executionId": "94e575b0-ad9a-4566-931e-6296153fc666",
+        "chatSessionId": "sess_5597fe54-3296-41a8-8c45-a70fe403992a",
+        "timestamp": 1786005451838
+      },
+      {
+        "executionId": "94e575b0-ad9a-4566-931e-6296153fc666",
+        "chatSessionId": "sess_5597fe54-3296-41a8-8c45-a70fe403992a",
+        "timestamp": 1786005461340
+      }
+    ],
+    "2.1 Create `server/src/models/types.ts` with `MetricPoint`, `LogLine`, `EventMarker`, `Anomaly` interfaces and `MetricName` union.": [
+      {
+        "executionId": "94e575b0-ad9a-4566-931e-6296153fc666",
+        "chatSessionId": "sess_5597fe54-3296-41a8-8c45-a70fe403992a",
+        "timestamp": 1786005451895
+      }
+    ],
+    "2.2 Create SQLite schema (`server/src/db/schema.ts`) and initialize `better-sqlite3` DB with `metrics`, `logs`, `events`, `anomalies` tables and indexes.": [
+      {
+        "executionId": "94e575b0-ad9a-4566-931e-6296153fc666",
+        "chatSessionId": "sess_5597fe54-3296-41a8-8c45-a70fe403992a",
+        "timestamp": 1786005451941
+      }
+    ],
+    "2.3 Implement repository functions: insert/query for metrics, logs, events, anomalies, and `computeSeasonalBaseline`.": [
+      {
+        "executionId": "94e575b0-ad9a-4566-931e-6296153fc666",
+        "chatSessionId": "sess_5597fe54-3296-41a8-8c45-a70fe403992a",
+        "timestamp": 1786005451983
+      }
+    ],
+    "3.1 Implement diurnal base-pattern generator per metric with configurable noise and injectable RNG seed.": [
+      {
+        "executionId": "94e575b0-ad9a-4566-931e-6296153fc666",
+        "chatSessionId": "sess_5597fe54-3296-41a8-8c45-a70fe403992a",
+        "timestamp": 1786005452041
+      }
+    ],
+    "3.2 Implement the three pre-baked anomaly scenarios (deploy error spike, memory leak drift, traffic surge latency spike) as composable injection functions.": [
+      {
+        "executionId": "94e575b0-ad9a-4566-931e-6296153fc666",
+        "chatSessionId": "sess_5597fe54-3296-41a8-8c45-a70fe403992a",
+        "timestamp": 1786005452089
+      }
+    ],
+    "3.3 Implement `seedHistory()` (backfills ~48h) and `startLiveStream()` (continues emitting + periodically re-triggers scenarios).": [
+      {
+        "executionId": "94e575b0-ad9a-4566-931e-6296153fc666",
+        "chatSessionId": "sess_5597fe54-3296-41a8-8c45-a70fe403992a",
+        "timestamp": 1786005452160
+      }
+    ],
+    "4.1 Add zod validation schemas for metric/log/event payloads.": [
+      {
+        "executionId": "94e575b0-ad9a-4566-931e-6296153fc666",
+        "chatSessionId": "sess_5597fe54-3296-41a8-8c45-a70fe403992a",
+        "timestamp": 1786005452218
+      }
+    ],
+    "4.2 Implement `POST/GET /api/metrics`, `/api/logs`, `/api/events` routes backed by the repository layer.": [
+      {
+        "executionId": "94e575b0-ad9a-4566-931e-6296153fc666",
+        "chatSessionId": "sess_5597fe54-3296-41a8-8c45-a70fe403992a",
+        "timestamp": 1786005452257
+      }
+    ],
+    "4.3 Implement WebSocket server (`/ws`) broadcasting `metric`, `anomaly`, and `event` messages; wire generator + ingestion routes to broadcast on insert.": [
+      {
+        "executionId": "94e575b0-ad9a-4566-931e-6296153fc666",
+        "chatSessionId": "sess_5597fe54-3296-41a8-8c45-a70fe403992a",
+        "timestamp": 1786005452304
+      }
+    ],
+    "5.1 Implement `zScoreCheck` using seasonal baseline buckets (hour-of-day).": [
+      {
+        "executionId": "94e575b0-ad9a-4566-931e-6296153fc666",
+        "chatSessionId": "sess_5597fe54-3296-41a8-8c45-a70fe403992a",
+        "timestamp": 1786005452341
+      }
+    ],
+    "5.2 Implement `driftCheck` (sustained-direction regression over a rolling window).": [
+      {
+        "executionId": "94e575b0-ad9a-4566-931e-6296153fc666",
+        "chatSessionId": "sess_5597fe54-3296-41a8-8c45-a70fe403992a",
+        "timestamp": 1786005452387
+      }
+    ],
+    "5.3 Implement `forecastBreachCheck` (linear extrapolation vs. configured SLA thresholds).": [
+      {
+        "executionId": "94e575b0-ad9a-4566-931e-6296153fc666",
+        "chatSessionId": "sess_5597fe54-3296-41a8-8c45-a70fe403992a",
+        "timestamp": 1786005452428
+      }
+    ],
+    "5.4 Implement `correlate()` to attach nearby events and clustered error logs within the correlation window.": [
+      {
+        "executionId": "94e575b0-ad9a-4566-931e-6296153fc666",
+        "chatSessionId": "sess_5597fe54-3296-41a8-8c45-a70fe403992a",
+        "timestamp": 1786005452471
+      }
+    ],
+    "5.5 Wire detector into the ingestion pipeline so every new metric point is evaluated and qualifying anomalies are persisted + broadcast.": [
+      {
+        "executionId": "94e575b0-ad9a-4566-931e-6296153fc666",
+        "chatSessionId": "sess_5597fe54-3296-41a8-8c45-a70fe403992a",
+        "timestamp": 1786005452515
+      }
+    ],
+    "6. Write anomaly detection tests": [
+      {
+        "executionId": "94e575b0-ad9a-4566-931e-6296153fc666",
+        "chatSessionId": "sess_5597fe54-3296-41a8-8c45-a70fe403992a",
+        "timestamp": 1786005452556
+      }
+    ],
+    "7.1 Implement `buildContext(anomaly)` assembling anomaly + related events/logs/baseline stats.": [
+      {
+        "executionId": "94e575b0-ad9a-4566-931e-6296153fc666",
+        "chatSessionId": "sess_5597fe54-3296-41a8-8c45-a70fe403992a",
+        "timestamp": 1786005452595
+      }
+    ],
+    "7.2 Implement `templateExplain(context)` deterministic fallback generator.": [
+      {
+        "executionId": "94e575b0-ad9a-4566-931e-6296153fc666",
+        "chatSessionId": "sess_5597fe54-3296-41a8-8c45-a70fe403992a",
+        "timestamp": 1786005452657
+      }
+    ],
+    "7.3 Implement `explain(context)` with OpenAI call (system prompt for grounded, concise explanations), in-memory + persisted cache keyed by anomaly signature, basic rate limiting, and fallback to template on missing key/error/timeout.": [
+      {
+        "executionId": "94e575b0-ad9a-4566-931e-6296153fc666",
+        "chatSessionId": "sess_5597fe54-3296-41a8-8c45-a70fe403992a",
+        "timestamp": 1786005452697
+      }
+    ],
+    "7.4 Wire `explain()` to run after an anomaly is persisted, updating the anomaly row and broadcasting the update over WS.": [
+      {
+        "executionId": "94e575b0-ad9a-4566-931e-6296153fc666",
+        "chatSessionId": "sess_5597fe54-3296-41a8-8c45-a70fe403992a",
+        "timestamp": 1786005452744
+      }
+    ],
+    "8.1 Implement lightweight time-reference parsing heuristics (e.g., \"yesterday\", \"3pm\", \"last hour\").": [
+      {
+        "executionId": "94e575b0-ad9a-4566-931e-6296153fc666",
+        "chatSessionId": "sess_5597fe54-3296-41a8-8c45-a70fe403992a",
+        "timestamp": 1786005452790
+      }
+    ],
+    "8.2 Implement `POST /api/chat` that retrieves relevant metrics/events/logs/anomalies for the inferred range and produces an LLM (or template) grounded answer.": [
+      {
+        "executionId": "94e575b0-ad9a-4566-931e-6296153fc666",
+        "chatSessionId": "sess_5597fe54-3296-41a8-8c45-a70fe403992a",
+        "timestamp": 1786005452832
+      }
+    ],
+    "9. Implement alerting stub": [
+      {
+        "executionId": "94e575b0-ad9a-4566-931e-6296153fc666",
+        "chatSessionId": "sess_5597fe54-3296-41a8-8c45-a70fe403992a",
+        "timestamp": 1786005452879
+      }
+    ],
+    "10.1 Scaffold Vite React app, API client wrapper, and `useLiveSocket` WS hook.": [
+      {
+        "executionId": "94e575b0-ad9a-4566-931e-6296153fc666",
+        "chatSessionId": "sess_5597fe54-3296-41a8-8c45-a70fe403992a",
+        "timestamp": 1786005452927
+      }
+    ],
+    "10.2 Set up in-memory live data store (capped per-metric buffers) merging REST history + WS live updates.": [
+      {
+        "executionId": "94e575b0-ad9a-4566-931e-6296153fc666",
+        "chatSessionId": "sess_5597fe54-3296-41a8-8c45-a70fe403992a",
+        "timestamp": 1786005452970
+      }
+    ],
+    "11.1 Implement `MetricChart` with anomaly markers overlaid.": [
+      {
+        "executionId": "94e575b0-ad9a-4566-931e-6296153fc666",
+        "chatSessionId": "sess_5597fe54-3296-41a8-8c45-a70fe403992a",
+        "timestamp": 1786005453013
+      }
+    ],
+    "11.2 Implement `AnomalyFeed` with severity badges, explanation text, and expandable related events/logs; loading/error states when explanation is pending or missing.": [
+      {
+        "executionId": "94e575b0-ad9a-4566-931e-6296153fc666",
+        "chatSessionId": "sess_5597fe54-3296-41a8-8c45-a70fe403992a",
+        "timestamp": 1786005453056
+      }
+    ],
+    "11.3 Implement `EventTimeline` synced to the chart time axis.": [
+      {
+        "executionId": "94e575b0-ad9a-4566-931e-6296153fc666",
+        "chatSessionId": "sess_5597fe54-3296-41a8-8c45-a70fe403992a",
+        "timestamp": 1786005453095
+      }
+    ],
+    "11.4 Implement `AskChat` chat panel with loading/error states.": [
+      {
+        "executionId": "94e575b0-ad9a-4566-931e-6296153fc666",
+        "chatSessionId": "sess_5597fe54-3296-41a8-8c45-a70fe403992a",
+        "timestamp": 1786005453132
+      }
+    ],
+    "11.5 Implement `AlertBanner` for high-severity anomalies.": [
+      {
+        "executionId": "94e575b0-ad9a-4566-931e-6296153fc666",
+        "chatSessionId": "sess_5597fe54-3296-41a8-8c45-a70fe403992a",
+        "timestamp": 1786005453196
+      }
+    ],
+    "11.6 Compose all components into `Dashboard` page with a clean, information-dense layout.": [
+      {
+        "executionId": "94e575b0-ad9a-4566-931e-6296153fc666",
+        "chatSessionId": "sess_5597fe54-3296-41a8-8c45-a70fe403992a",
+        "timestamp": 1786005453237
+      }
+    ],
+    "12. Wire end-to-end demo mode and verify": [
+      {
+        "executionId": "94e575b0-ad9a-4566-931e-6296153fc666",
+        "chatSessionId": "sess_5597fe54-3296-41a8-8c45-a70fe403992a",
+        "timestamp": 1786005453271
+      }
+    ],
+    "13. Write README": [
+      {
+        "executionId": "94e575b0-ad9a-4566-931e-6296153fc666",
+        "chatSessionId": "sess_5597fe54-3296-41a8-8c45-a70fe403992a",
+        "timestamp": 1786005453306
+      }
+    ]
+  }
+}
