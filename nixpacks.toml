@@ -1,11 +1,12 @@
 [phases.setup]
 nixPkgs = ["nodejs-22_x"]
+aptPkgs = []
 
 [phases.install]
-cmds = ["npm ci"]
+cmds = ["cd server && npm ci"]
 
 [phases.build]
-cmds = ["npm run build"]
+cmds = ["cd server && npm run build"]
 
 [start]
-cmd = "npm start"
+cmd = "cd server && npm start"
