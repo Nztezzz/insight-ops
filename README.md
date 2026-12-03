@@ -153,10 +153,51 @@ Injected into the seeded history (and periodically re-triggered during the live 
    cross their SLA thresholds, with a delayed `scaling` event. Detected as `spike` (and often
    `forecast_breach` shortly before the SLA is actually crossed).
 
+## Deployment
+
+### Railway
+
+1. Connect your GitHub repo to Railway
+2. Set root directory to `server`
+3. Railway will auto-detect Node.js and use the included `railway.toml` configuration
+4. Add environment variables (optional):
+   - `OPENAI_API_KEY` - for real LLM explanations
+   - `PORT` - Railway sets this automatically
+   - `DEMO_MODE=true` - to enable demo mode in production
+
+### Render
+
+1. Connect your GitHub repo to Render
+2. Use the included `render.yaml` blueprint (or manual setup):
+   - **Root Directory**: `server`
+   - **Build Command**: `npm install && npm run build`
+   - **Start Command**: `npm start`
+   - **Node Version**: 22.11.0 or higher
+3. Add environment variables (optional):
+   - `OPENAI_API_KEY` - for real LLM explanations
+   - `DEMO_MODE=true` - to enable demo mode
+
+### Vercel (Client Only)
+
+Deploy the client to Vercel:
+1. Set **Root Directory** to `client`
+2. Build Command: `npm run build`
+3. Output Directory: `dist`
+4. Add environment variable:
+   - `VITE_API_URL` - your deployed server URL (e.g., `https://your-app.up.railway.app`)
+
+Then update `client/src/api/client.ts` to use the environment variable:
+```typescript
+const BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:4000';
+```
+
+**Important**: Railway and Render require **Node.js 22+** because this project uses `node:sqlite` (experimental built-in module). Make sure your deployment platform is configured to use Node 22.11.0 or higher.
+
 ## Known limitations / things a production version would need
 
 - `node:sqlite` is used instead of `better-sqlite3` to avoid requiring a native C++ build toolchain on
   this machine; it's still marked experimental by Node and would want revisiting before production use.
+  **Requires Node.js 22.5+** (Node 24 recommended).
 - No authentication on the REST/WebSocket API — this is a local demo tool, not something to expose
   publicly as-is.
 - The backfill detection pass on first startup evaluates every seeded point sequentially; this is fine

@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: observability-server
+    runtime: node
+    region: oregon
+    plan: free
+    rootDir: server
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: 22.11.0
+      - key: PORT
+        value: 4000
+      - key: DEMO_MODE
+        value: true
+    healthCheckPath: /api/health
