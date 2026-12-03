@@ -2,10 +2,10 @@
 nixPkgs = ["nodejs-22_x"]
 
 [phases.install]
-cmds = ["cd server", "npm install"]
+cmds = ["npm ci"]
 
 [phases.build]
-cmds = ["cd server", "npm run build"]
+cmds = ["npm run build"]
 
 [start]
-cmd = "cd server && npm start"
+cmd = "npm start"
